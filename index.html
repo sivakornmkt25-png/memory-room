@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#231b24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>ห้องแห่งความทรงจำ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&family=Sriracha&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-BqKTKlcW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DNI8wwaC.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <div class="hud">
+    <h1>ห้องแห่งความทรงจำ</h1>
+    <p>เดินสำรวจ แล้วเปิดอ่านสิ่งที่เก็บไว้</p>
+  </div>
+
+  <div class="hint">
+    <span class="desk"><kbd>W A S D</kbd>เดิน</span>
+    <span class="desk"><kbd>Shift</kbd>วิ่ง</span>
+    <span class="desk"><kbd>E</kbd>เปิด</span>
+    <span class="desk">คลิกพื้นหรือสิ่งของเพื่อเดินไป</span>
+    <span class="touch">ลากปุ่มวงกลมเพื่อเดิน · แตะสิ่งของเพื่อเปิด</span>
+  </div>
+
+  <div class="joystick" id="joystick" aria-hidden="true"><div class="knob"></div></div>
+
+  <button class="prompt" id="prompt" type="button"><kbd>E</kbd><span></span></button>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet"></div></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <h1>ห้องแห่งความทรงจำ</h1>
+      <p>มีจดหมายรอให้เปิดอ่านอยู่ในกล่อง</p>
+      <button class="btn primary" id="start" type="button">เข้าห้อง</button>
+    </div>
+  </div>
+
+</body>
+</html>
