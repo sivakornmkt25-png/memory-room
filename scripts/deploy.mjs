@@ -3,7 +3,9 @@
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
-const run = (cmd, args, cwd = '.') => execFileSync(cmd, args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
+// npm is a .cmd file on Windows and needs a shell; git does not, and a shell would split its arguments
+const run = (cmd, args, cwd = '.') =>
+  execFileSync(cmd, args, { cwd, stdio: 'inherit', shell: cmd === 'npm' && process.platform === 'win32' });
 const out = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8' }).trim();
 
 const remote = out('git', ['remote', 'get-url', 'origin']);
