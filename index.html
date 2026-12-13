@@ -19,13 +19,33 @@
     <p>เดินสำรวจ แล้วเปิดอ่านสิ่งที่เก็บไว้</p>
   </div>
 
+  <div class="hud-buttons">
+    <button class="round-btn" id="btnNight" type="button" aria-label="เปลี่ยนเป็นกลางคืน">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="round-btn" id="btnSound" type="button" aria-label="ปิดเสียง">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="i-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="i-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+  </div>
+
   <div class="hint">
     <span class="desk"><kbd>W A S D</kbd>เดิน</span>
     <span class="desk"><kbd>Shift</kbd>วิ่ง</span>
     <span class="desk"><kbd>E</kbd>เปิด</span>
-    <span class="desk">คลิกพื้นหรือสิ่งของเพื่อเดินไป</span>
-    <span class="touch">ลากปุ่มวงกลมเพื่อเดิน · แตะสิ่งของเพื่อเปิด</span>
+    <span class="desk"><kbd>Space</kbd>กระโดด</span>
+    <span class="touch">ลากปุ่มวงกลมเพื่อเดิน · แตะสิ่งของเพื่อเปิด · แตะตัวละครเพื่อกระโดด</span>
   </div>
+
+  <div class="game-hud" id="gameHud" aria-live="polite">
+    <div class="gh-row">
+      <span class="gh-score"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.6A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z"/></svg><b id="ghScore">0</b></span>
+      <span class="gh-time"><b id="ghTime">30</b> วิ</span>
+    </div>
+    <div class="gh-track"><div class="gh-bar" id="ghBar"></div></div>
+    <p class="gh-tip">หัวใจทอง +3 · ระวังเมฆฝน −2</p>
+  </div>
+  <div class="countdown" id="countdown" aria-live="assertive"></div>
 
   <div class="joystick" id="joystick" aria-hidden="true"><div class="knob"></div></div>
 
@@ -38,6 +58,12 @@
     <div class="intro-card">
       <h1>ห้องแห่งความทรงจำ</h1>
       <p>มีจดหมายรอให้เปิดอ่านอยู่ในกล่อง</p>
+      <ul class="intro-list">
+        <li>เปิดกล่องดนตรีข้างเตียง</li>
+        <li>เล่นเก็บหัวใจที่โหลแก้ว</li>
+        <li>จับคู่การ์ดบนแล็ปท็อป</li>
+        <li>แต่งตัวที่กระจก และลูบหัวน้องแมว</li>
+      </ul>
       <button class="btn primary" id="start" type="button">เข้าห้อง</button>
     </div>
   </div>

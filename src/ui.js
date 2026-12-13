@@ -44,7 +44,7 @@ function downscale(file, max = 900) {
   });
 }
 
-export function createUI({ state, onMemoryChange }) {
+export function createUI({ state, onMemoryChange, sfx }) {
   const modal = document.getElementById('modal');
   const sheet = modal.querySelector('.sheet');
   const toastEl = document.getElementById('toast');
@@ -64,12 +64,15 @@ export function createUI({ state, onMemoryChange }) {
     if (!open) {
       modal.classList.add('open');
       open = true;
+      sfx?.open();
     }
     (sheet.querySelector('[autofocus]') || sheet.querySelector('button'))?.focus({ preventScroll: true });
   }
   function close() {
+    if (!open) return;
     modal.classList.remove('open');
     open = false;
+    sfx?.close();
     document.activeElement?.blur();
   }
   modal.addEventListener('pointerdown', (e) => e.target === modal && close());
@@ -320,6 +323,11 @@ export function createUI({ state, onMemoryChange }) {
   return {
     openMailbox: () => show(mailboxView()),
     openMemory: (i) => show(memoryView(i)),
+    open: show,
+    close,
+    toast,
+    head,
+    h,
     isOpen: () => open,
   };
 }

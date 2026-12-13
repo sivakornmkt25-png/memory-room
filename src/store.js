@@ -27,12 +27,21 @@ const seed = {
     { id: 'm2', title: 'ทริปทะเลครั้งแรก', date: '', text: '', image: null },
     { id: 'm3', title: 'คืนที่นั่งดูดาว', date: '', text: '', image: null },
   ],
+  settings: { outfit: '#f4a7b9', ears: true, sound: true, night: false },
+  best: { hearts: 0, match: null },
 };
 
 export function load() {
   try {
     const data = JSON.parse(localStorage.getItem(KEY));
-    if (data && Array.isArray(data.letters) && Array.isArray(data.memories)) return data;
+    if (data && Array.isArray(data.letters) && Array.isArray(data.memories)) {
+      // fill in anything added in newer versions
+      return {
+        ...data,
+        settings: { ...seed.settings, ...data.settings },
+        best: { ...seed.best, ...data.best },
+      };
+    }
   } catch {
     /* fall through to the seed */
   }
